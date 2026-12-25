@@ -22,7 +22,7 @@ predict_tab, charts_tab = st.tabs(["🔮 Predict", "📊 Project charts"])
 with charts_tab:
     reports = Path(__file__).parent.parent / "reports"
     for name, caption in [("refusal_chart.png", "Accepted and refused orders"),
-                          ("eda_refusal.png", "Refusal rate by group"),
+                          ("eda_green.png", "Refusal rate by group"),
                           ("decision_chart.png", "Decisions and simulated profit")]:
         st.image(str(reports / name), caption=caption)
 
