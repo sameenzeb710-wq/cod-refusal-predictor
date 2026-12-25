@@ -49,10 +49,10 @@ if st.button("🔮 Predict", use_container_width=True):
     }
     action = max(profits, key=profits.get)
 
-    st.metric("Refusal ka chance", f"{p:.1%}")
-    show = {"Ship": (st.success, "✅ Parcel ship karein"),
-            "Confirm": (st.warning, "💬 Message se confirm karein"),
-            "Advance": (st.error, "💳 Advance payment maangein")}
+    st.metric("Refusal probability", f"{p:.1%}")
+    show = {"Ship": (st.success, "✅ Ship the parcel"),
+            "Confirm": (st.warning, "💬 Confirm the order by message"),
+            "Advance": (st.error, "💳 Request advance payment")}
     box, text = show[action]
     box(text)
     st.bar_chart(pd.Series(profits, name="Expected profit"), color="#B57BFF")
