@@ -2,7 +2,7 @@ import pandas as pd
 
 NUM = ["order_value", "items_count", "coupon_discount", "discount_pct", "age",
        "previous_orders", "previous_refusals", "account_age_days", "order_hour"]
-CAT = ["city_tier", "state", "category", "device", "is_plus_member"]
+CAT = ["city_tier", "category", "device", "is_plus_member"]
 
 
 def build_cod_features(orders):
