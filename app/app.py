@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="COD Refusal Predictor", page_icon="📦")
-saved = joblib.load(Path(__file__).parent / "model.joblib")
+saved = joblib.load(Path(__file__).parent / "model_v2.joblib")
 model, options = saved["model"], saved["options"]
 
 st.markdown("""
@@ -27,6 +27,7 @@ with charts_tab:
         st.image(str(reports / name), caption=caption)
 
 with predict_tab:
+    st.info("Trained on synthetic Indian e-commerce data from Kaggle.")
     left, right = st.columns(2)
     with left:
         st.subheader("🛒 Order")
@@ -41,7 +42,6 @@ with predict_tab:
         st.subheader("👤 Customer")
         age = st.slider("Age", 18, 70, 30)
         city_tier = st.selectbox("City tier", options["city_tier"])
-        state = st.selectbox("State", options["state"])
         is_plus_member = st.selectbox("Plus member", options["is_plus_member"])
         account_age_days = st.number_input("Account age (days)", 0, 2000, 200)
         previous_orders = st.number_input("Previous orders", 0, 100, 2)
@@ -52,7 +52,7 @@ with predict_tab:
             order_value=order_value, items_count=items_count, coupon_discount=coupon_discount,
             discount_pct=discount_pct, age=age, previous_orders=previous_orders,
             previous_refusals=previous_refusals, account_age_days=account_age_days,
-            order_hour=order_hour, city_tier=city_tier, state=state, category=category,
+            order_hour=order_hour, city_tier=city_tier, category=category,
             device=device, is_plus_member=is_plus_member)])
         p = model.predict_proba(row)[0, 1]
 
